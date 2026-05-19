@@ -1,0 +1,48 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="mb-0">{{ character.name }}</h2>
+        
+        <div>
+            <a href="/character/{{ character.id }}/edit" class="btn btn-warning btn-sm">Редактировать</a>
+            <form action="/character/{{ character.id }}/delete" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Удалить персонажа {{ character.name }}?')">Удалить</button>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <a class="nav-link {{ show_mode == '' ? 'active' : '' }}" href="/character/{{ character.id }}">Кратко</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ show_mode == 'image' ? 'active' : '' }}" href="/character/{{ character.id }}?show=image">Картинка</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ show_mode == 'info' ? 'active' : '' }}" href="/character/{{ character.id }}?show=info">Описание</a>
+            </li>
+        </ul>
+        
+        {% if show_mode == 'image' %}
+            <div class="text-center">
+                <img src="{{ character.image }}" class="img-fluid rounded" style="max-height: 500px;">
+            </div>
+        {% elseif show_mode == 'info' %}
+            <div class="lead">
+                {{ character.info ?? character.description }}
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="{{ character.image }}" class="img-fluid rounded mb-3" style="max-height: 200px;">
+                </div>
+                <div class="col-md-8">
+                    <p><strong>Описание:</strong> {{ character.description }}</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<h1>{{ is_edit ? 'Редактирование' : 'Добавление' }} персонажа</h1>
+<hr>
+
+{% if message %}
+    <div class="alert alert-success">
+        {{ message }}
+        <a href="/character/{{ id }}">Посмотреть созданного персонажа</a>
+    </div>
+{% endif %}
+
+<form action="" method="POST" enctype="multipart/form-data" class="row g-3">
+    <div class="col-6">
+        <label class="form-label">Имя персонажа</label>
+        <input type="text" class="form-control" name="name" value="{{ character.name ?? '' }}" required>
+    </div>
+    
+    <div class="col-12">
+        <label class="form-label">Краткое описание</label>
+        <input type="text" class="form-control" name="description" value="{{ character.description ?? '' }}">
+    </div>
+    
+    <div class="col-12">
+        <label class="form-label">Полное описание</label>
+        <textarea name="info" class="form-control" rows="5">{{ character.info ?? '' }}</textarea>
+    </div>
+    
+    <div class="col-12">
+        <label class="form-label">Изображение</label>
+        {% if character.image %}
+            <div class="mb-2">
+                <img src="{{ character.image }}" style="max-height: 100px;" class="rounded">
+                <input type="hidden" name="existing_image" value="{{ character.image }}">
+            </div>
+        {% endif %}
+        <input type="file" class="form-control" name="image" accept="image/*">
+    </div>
+    
+    <div class="col-12 text-end">
+        <button type="submit" class="btn btn-primary">
+            {{ is_edit ? 'Сохранить' : 'Добавить' }}
+        </button>
+        <a href="/" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<h1 class="mb-4">Персонажи «Магической битвы»</h1>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for char in characters %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if char.image %}
+                    <img src="{{ char.image }}" class="card-img-top" alt="{{ char.name }}" style="height: 250px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 250px;">
+                        <span class="text-white">Нет фото</span>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ char.name }}</h5>
+                    <p class="card-text">{{ char.description|slice(0, 100) }}{% if char.description|length > 100 %}...{% endif %}</p>
+                    <a href="/character/{{ char.id }}" class="btn btn-primary">Подробнее →</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
